@@ -1,0 +1,14 @@
+/*
+ * index.css — Global stylesheet, imported once from src/main.tsx.
+ *
+ * In Tailwind v4 the single @import below replaces the old v3 stack
+ * (`@tailwind base; @tailwind components; @tailwind utilities;` plus a
+ * tailwind.config.js). The @tailwindcss/vite plugin scans our source
+ * files at dev/build time and emits only the utility classes we actually
+ * use, so the generated CSS stays small.
+ *
+ * Anything app-level (custom CSS variables, base typography, etc.) can be
+ * added below this line. Today we intentionally keep it empty so Tailwind
+ * is the single source of styling truth.
+ */
+@import "tailwindcss";

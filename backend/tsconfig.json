@@ -1,0 +1,50 @@
+{
+  // TypeScript compiler configuration for the email-triage-agent backend.
+  // Targets Node.js (CommonJS) and emits compiled JS to ./dist so that
+  // `npm run build` produces a runnable artifact and `npm run dev` can
+  // type-check the same sources that ts-node executes.
+  "compilerOptions": {
+    // --- Output target ---
+    // ES2020 gives us optional chaining, nullish coalescing, and BigInt
+    // while staying well within the language level supported by modern Node.
+    "target": "ES2020",
+
+    // CommonJS keeps require/exports interop simple for Express + ts-node;
+    // package.json is already "type": "commonjs" so this matches the runtime.
+    "module": "commonjs",
+
+    // --- File layout ---
+    // Source TypeScript lives under ./src; emitted JavaScript lands in ./dist.
+    // Keeping these explicit prevents tsc from accidentally compiling files
+    // outside the project (e.g. test fixtures) into the build output.
+    "rootDir": "./src",
+    "outDir": "./dist",
+
+    // --- Type safety ---
+    // `strict` enables the full strict family (noImplicitAny, strictNullChecks, etc.)
+    // which is required for the standards we're holding ourselves to.
+    "strict": true,
+
+    // --- Interop ---
+    // esModuleInterop lets us write `import express from "express"` instead of
+    // `import * as express`, matching the idioms in the @types/express defs.
+    "esModuleInterop": true,
+
+    // resolveJsonModule lets us `import pkg from "./package.json"` and similar,
+    // which is useful for loading config / fixture data at runtime.
+    "resolveJsonModule": true,
+
+    // skipLibCheck avoids type-checking inside node_modules (huge speedup) and
+    // is the standard recommendation for application code.
+    "skipLibCheck": true,
+
+    // forceConsistentCasingInFileNames protects us from cross-platform bugs
+    // where Windows is case-insensitive but Linux (where we'd deploy) is not.
+    "forceConsistentCasingInFileNames": true
+  },
+
+  // Only compile project sources; exclude build output and node_modules so
+  // tsc doesn't try to type-check generated or third-party files.
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
